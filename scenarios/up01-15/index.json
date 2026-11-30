@@ -1,0 +1,25 @@
+{
+  "title": "УП.01 · 15 · Восстановление",
+  "description": "11ОБ-247 — техническая практика с автоматической проверкой",
+  "difficulty": "Beginner",
+  "time": "45–60 minutes",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Задание",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
