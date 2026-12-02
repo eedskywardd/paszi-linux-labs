@@ -1,0 +1,22 @@
+{
+  "title": "Crypto Lab 01 — Энтропия",
+  "description": "Учебная лаборатория МДК.02.01",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Практическое задание",
+        "text": "step.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
