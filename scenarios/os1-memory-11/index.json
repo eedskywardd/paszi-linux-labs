@@ -1,0 +1,20 @@
+{
+  "title": "ОС11 · Linux: управление памятью — часть 2",
+  "description": "Размер страницы памяти, виртуальная память процесса, swap, page fault, /proc/vmstat и диагностика виртуальной памяти",
+  "difficulty": "Beginner",
+  "time": "60–75 minutes",
+  "details": {
+    "intro": {"text":"intro.md","background":"background.sh"},
+    "steps": [
+      {"title":"1. Страница памяти и её размер","text":"step1/text.md","verify":"step1/verify.sh"},
+      {"title":"2. Виртуальная память процесса","text":"step2/text.md","verify":"step2/verify.sh"},
+      {"title":"3. Swap: есть ли подкачка в системе","text":"step3/text.md","verify":"step3/verify.sh"},
+      {"title":"4. Page fault: счётчики ядра","text":"step4/text.md","verify":"step4/verify.sh"},
+      {"title":"5. Создаём обращения к новым страницам памяти","text":"step5/text.md","verify":"step5/verify.sh"},
+      {"title":"6. Page fault конкретного процесса","text":"step6/text.md","verify":"step6/verify.sh"},
+      {"title":"7. Самостоятельная мини-задача: vm_report.sh","text":"step7/text.md","verify":"step7/verify.sh"}
+    ],
+    "finish":{"text":"finish.md"}
+  },
+  "backend":{"imageid":"ubuntu"}
+}
