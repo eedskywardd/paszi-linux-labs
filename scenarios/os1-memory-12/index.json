@@ -1,0 +1,20 @@
+{
+  "title": "ОС12 · Linux: управление памятью — часть 3",
+  "description": "Контролируемая нагрузка на RAM, /proc/PID/status, statm, страницы памяти, ulimit и контроль RSS процесса",
+  "difficulty": "Beginner",
+  "time": "60–75 minutes",
+  "details": {
+    "intro": {"text":"intro.md","background":"background.sh"},
+    "steps": [
+      {"title":"1. Фиксируем состояние памяти до нагрузки","text":"step1/text.md","verify":"step1/verify.sh"},
+      {"title":"2. Создаём контролируемую нагрузку на RAM","text":"step2/text.md","verify":"step2/verify.sh"},
+      {"title":"3. Смотрим память процесса через /proc","text":"step3/text.md","verify":"step3/verify.sh"},
+      {"title":"4. statm: считаем память в страницах","text":"step4/text.md","verify":"step4/verify.sh"},
+      {"title":"5. Ограничиваем виртуальную память через ulimit","text":"step5/text.md","verify":"step5/verify.sh"},
+      {"title":"6. Скрипт контроля RSS по порогу","text":"step6/text.md","verify":"step6/verify.sh"},
+      {"title":"7. Самостоятельная мини-задача: memory_control.sh","text":"step7/text.md","verify":"step7/verify.sh"}
+    ],
+    "finish":{"text":"finish.md"}
+  },
+  "backend":{"imageid":"ubuntu"}
+}
