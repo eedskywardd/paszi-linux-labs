@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+pkill -f 'python3 /root/mem10/memory_worker.py' 2>/dev/null || true
 rm -rf /root/mem10
 mkdir -p /root/mem10/work
 
