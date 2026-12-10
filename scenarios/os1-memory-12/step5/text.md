@@ -20,24 +20,24 @@ ulimit -v
 
 ```bash
 (
-    ulimit -v 196608
+    ulimit -v 65536
     echo "VM_LIMIT_KB=$(ulimit -v)"
-    python3 /root/mem12/limited_alloc.py
+    python3 -S /root/mem12/limited_alloc.py
 )
 ```
 
 Здесь лимит:
 
 ```text
-196608 KiB = 192 MiB
+65536 KiB = 192 MiB
 ```
 
-А программа пытается выделить 256 MiB.
+А программа пытается выделить 96 MiB.
 
 Поэтому ожидаемый результат:
 
 ```text
-VM_LIMIT_KB=196608
+VM_LIMIT_KB=65536
 RESULT=MEMORY_LIMIT
 ```
 
@@ -47,7 +47,7 @@ RESULT=MEMORY_LIMIT
 cd /root/mem12/work
 
 (
-    ulimit -v 196608
+    ulimit -v 65536
     echo "VM_LIMIT_KB=$(ulimit -v)"
     python3 /root/mem12/limited_alloc.py
 ) > limit_test.txt
