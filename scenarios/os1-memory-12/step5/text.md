@@ -29,7 +29,7 @@ ulimit -v
 Здесь лимит:
 
 ```text
-65536 KiB = 192 MiB
+65536 KiB = 64 MiB
 ```
 
 А программа пытается выделить 96 MiB.
@@ -49,7 +49,7 @@ cd /root/mem12/work
 (
     ulimit -v 65536
     echo "VM_LIMIT_KB=$(ulimit -v)"
-    python3 /root/mem12/limited_alloc.py
+    python3 -S /root/mem12/limited_alloc.py
 ) > limit_test.txt
 ```
 
