@@ -25,39 +25,41 @@ grep -q 'rss' "$script" || { echo "✗ Скрипт должен получат�
 pid="$(cat /root/mem10/worker.pid)"
 kill -0 "$pid" 2>/dev/null || { echo "✗ Учебный процесс завершён. Перезапустите сценарий."; exit 1; }
 
-total="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
-available="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
-swap="$(awk '/^SwapTotal:/ {print $2}' /proc/meminfo)"
-rss="$(ps -p "$pid" -o rss= | xargs)"
+current_total="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
+current_swap="$(awk '/^SwapTotal:/ {print $2}' /proc/meminfo)"
 
-expected="$(mktemp)"
-{
-  echo "MEM_TOTAL_KB=$total"
-  echo "MEM_AVAILABLE_KB=$available"
-  echo "SWAP_TOTAL_KB=$swap"
-  echo "WORKER_PID=$pid"
-  echo "WORKER_RSS_KB=$rss"
-} > "$expected"
+validate_report() {
+  local file="$1"
+  local label="$2"
+
+  [[ -f "$file" ]] || { echo "✗ Нет $label."; return 1; }
+  [[ "$(wc -l < "$file")" -eq 5 ]] || { echo "✗ В $label должно быть ровно 5 строк."; return 1; }
+
+  local total available swap worker_pid rss
+  total="$(sed -n 's/^MEM_TOTAL_KB=//p' "$file")"
+  available="$(sed -n 's/^MEM_AVAILABLE_KB=//p' "$file")"
+  swap="$(sed -n 's/^SWAP_TOTAL_KB=//p' "$file")"
+  worker_pid="$(sed -n 's/^WORKER_PID=//p' "$file")"
+  rss="$(sed -n 's/^WORKER_RSS_KB=//p' "$file")"
+
+  for value in "$total" "$available" "$swap" "$worker_pid" "$rss"; do
+    [[ "$value" =~ ^[0-9]+$ ]] || { echo "✗ В $label все значения после = должны быть числами."; return 1; }
+  done
+
+  [[ "$total" -eq "$current_total" ]] || { echo "✗ MEM_TOTAL_KB в $label неверен."; return 1; }
+  [[ "$swap" -eq "$current_swap" ]] || { echo "✗ SWAP_TOTAL_KB в $label неверен."; return 1; }
+  [[ "$worker_pid" -eq "$pid" ]] || { echo "✗ WORKER_PID в $label должен совпадать с worker.pid."; return 1; }
+  [[ "$available" -gt 0 && "$available" -le "$total" ]] || { echo "✗ MEM_AVAILABLE_KB в $label выглядит неверно."; return 1; }
+  [[ "$rss" -gt 10000 && "$rss" -lt "$total" ]] || { echo "✗ WORKER_RSS_KB в $label выглядит неверно."; return 1; }
+}
 
 actual="$(mktemp)"
 "$script" > "$actual"
+validate_report "$actual" "выводе memory_report.sh" || { rm -f "$actual"; exit 1; }
 
-cmp -s "$expected" "$actual" || {
-  echo "✗ Вывод memory_report.sh неверный."
-  echo "Ожидаются ровно 5 строк с показателями памяти."
-  rm -f "$expected" "$actual"
-  exit 1
-}
+validate_report "$d/report.txt" "report.txt" || { rm -f "$actual"; exit 1; }
 
-[[ -f "$d/report.txt" ]] || { rm -f "$expected" "$actual"; echo "✗ Нет report.txt."; exit 1; }
-cmp -s "$expected" "$d/report.txt" || {
-  rm -f "$expected" "$actual"
-  echo "✗ report.txt устарел или заполнен неверно. Выполните ./memory_report.sh > report.txt ещё раз."
-  exit 1
-}
+[[ -f "$d/.done" ]] || { rm -f "$actual"; echo "✗ Скрытый файл .done не создан."; exit 1; }
 
-[[ "$(wc -l < "$d/report.txt")" -eq 5 ]] || { rm -f "$expected" "$actual"; echo "✗ В report.txt должно быть ровно 5 строк."; exit 1; }
-[[ -f "$d/.done" ]] || { rm -f "$expected" "$actual"; echo "✗ Скрытый файл .done не создан."; exit 1; }
-
-rm -f "$expected" "$actual"
+rm -f "$actual"
 echo "✓ ОС10 завершена. Отчёт о памяти сформирован правильно!"
