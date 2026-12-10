@@ -1,0 +1,20 @@
+{
+  "title": "ОС10 · Linux: управление памятью — часть 1",
+  "description": "free, /proc/meminfo, память процессов, RSS и VSZ, vmstat, top, swap и автоматическая диагностика памяти",
+  "difficulty": "Beginner",
+  "time": "60–75 minutes",
+  "details": {
+    "intro": {"text":"intro.md","background":"background.sh"},
+    "steps": [
+      {"title":"1. Сколько памяти есть в системе: free","text":"step1/text.md","verify":"step1/verify.sh"},
+      {"title":"2. Подробности памяти: /proc/meminfo","text":"step2/text.md","verify":"step2/verify.sh"},
+      {"title":"3. Память конкретного процесса: RSS и VSZ","text":"step3/text.md","verify":"step3/verify.sh"},
+      {"title":"4. vmstat: что происходит с памятью сейчас","text":"step4/text.md","verify":"step4/verify.sh"},
+      {"title":"5. top: кто использует память","text":"step5/text.md","verify":"step5/verify.sh"},
+      {"title":"6. Скрипт проверки доступной памяти","text":"step6/text.md","verify":"step6/verify.sh"},
+      {"title":"7. Самостоятельная мини-задача: memory_report.sh","text":"step7/text.md","verify":"step7/verify.sh"}
+    ],
+    "finish":{"text":"finish.md"}
+  },
+  "backend":{"imageid":"ubuntu"}
+}
