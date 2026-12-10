@@ -17,6 +17,7 @@
 - **ОС09: Bash — функции, case и интерактивное меню** — [scenarios/os1-bash-09](scenarios/os1-bash-09)
 - **ОС10: Linux — управление памятью, часть 1** — [scenarios/os1-memory-10](scenarios/os1-memory-10)
 - **ОС11: Linux — управление памятью, часть 2** — [scenarios/os1-memory-11](scenarios/os1-memory-11)
+- **ОС12: Linux — управление памятью, часть 3** — [scenarios/os1-memory-12](scenarios/os1-memory-12)
 
 Перед выдачей группе после изменений в GitHub выполните в Killercoda Creator → Repository → **Sync Now** и один раз пройдите сценарий самостоятельно в облачном стенде.
 
