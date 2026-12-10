@@ -25,7 +25,7 @@ PY
 
 cat > /root/mem12/limited_alloc.py <<'PY'
 try:
-    data = bytearray(256 * 1024 * 1024)
+    data = bytearray(96 * 1024 * 1024)
     for i in range(0, len(data), 4096):
         data[i] = 1
     print("RESULT=ALLOCATED")
